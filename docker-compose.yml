@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - AI_MODEL=${AI_MODEL:-openai/gpt-4o-mini}
+      - BOT_NAME=${BOT_NAME:-AI Assistant}
+      - MAX_HISTORY=${MAX_HISTORY:-50}
+      - ADMIN_IDS=${ADMIN_IDS:-}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
